@@ -9,7 +9,7 @@ import (
 )
 
 type HTTPServer struct {
-	Addr string
+	Addr string `yaml:"address" env-required:"true"`
 }
 
 // env-default:"production"
@@ -42,10 +42,10 @@ func MustLoad() *Config {
 
 	var cfg Config
 
-	err:=cleanenv.ReadConfig(configPath, &cfg)
+	err := cleanenv.ReadConfig(configPath, &cfg)
 
 	if err != nil {
-		log.Fatalf("can not read config file: %s",err.Error())
+		log.Fatalf("can not read config file: %s", err.Error())
 	}
 
 	return &cfg
